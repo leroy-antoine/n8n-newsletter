@@ -1,0 +1,2554 @@
+{
+  "name": "Login and register",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        -416
+      ],
+      "id": "a7059c57-e54a-4086-8c42-300c0ae1c4d4",
+      "name": "Telegram Trigger",
+      "webhookId": "c5947f68-daf8-41a9-894f-38f8d6a17fe4",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('get command').item.json.JSON.command }}",
+                    "rightValue": "/login",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "506bce46-03af-49f8-bf3f-d57b333d69fa"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "login"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4cffdf65-bacf-49b3-ac51-738c7311e9b6",
+                    "leftValue": "={{ $('get command').item.json.JSON.command }}",
+                    "rightValue": "/register",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "register"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f0609c83-239d-47a1-8e57-4eb08ae7578d",
+                    "leftValue": "={{ $json.JSON.command }}",
+                    "rightValue": "/timestamp",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "timestamp"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6f63f9c6-9db1-4ba3-ae82-2b6f5801e15b",
+                    "leftValue": "={{ $json.JSON.command }}",
+                    "rightValue": "/newtheme",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "subject"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f61fa87a-9567-43ec-b115-c9da33a30bc7",
+                    "leftValue": "={{ $json.JSON.command }}",
+                    "rightValue": "/delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "34187f70-6131-4e95-ba71-ec753c32c0b0",
+                    "leftValue": "={{ $json.JSON.command }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -464
+      ],
+      "id": "9c4e0155-4875-4559-8fa0-8e03876e6adf",
+      "name": "Switch",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('get email').item.json.JSON.command }}",
+        "subject": "Verification Code from Persona",
+        "message": "=Bonjour, voici votre code d'identification.\nVeuiller le saisir pour finir votre identification : \n{{ $('create otp').item.json.JSON.random }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        -432
+      ],
+      "id": "df5316c5-aac5-467d-9a65-adf33c88ec2b",
+      "name": "Send a message1",
+      "webhookId": "83ebeb44-cf7b-4fe8-bc36-536b4aee2093",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L6GSccfkXFTcU5gR",
+          "name": "Gmail OAuth2 API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        752
+      ],
+      "id": "150779dd-0f76-43bd-bfb2-feaa8543ae7d",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "wj0sQnVLf9KMrbni",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b322bafe-e440-4b8f-b52d-0212b330808c",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2240,
+        192
+      ],
+      "id": "ed262122-d980-4e0b-88d0-fc19d2ca92c6",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Please provide the password sent to your email",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1600,
+        -432
+      ],
+      "id": "c7a86747-82a1-43eb-b718-0b56d47effd4",
+      "name": "Send a text message",
+      "webhookId": "4a5583d2-86e8-47fa-ae8d-951003336c87",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let command = \"\";\nlet second = 0;\n\nfor (const letter of $('Telegram Trigger').first().json.message.text) {\n  if (letter == ' ')\n    second = 1;\n  if(second == 1)\n    command += letter;\n}\nreturn [{\n  JSON: {\n    command\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        -432
+      ],
+      "id": "aacdd09f-e9ec-4006-a0a3-cdcb5458e9f5",
+      "name": "get email"
+    },
+    {
+      "parameters": {
+        "jsCode": "let command = \"\";\nfor (const letter of $input.first().json.message.text) {\n  if (letter == ' ')\n    break;\n  command += letter;\n}\nreturn [{\n  JSON: {\n    command\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -416
+      ],
+      "id": "3caf3751-0568-4443-99a2-22ec88d5b8ba",
+      "name": "get command"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a7242f40-f3b1-4f44-93b2-44cc42ec73e8",
+              "leftValue": "={{ $json.OTP }}",
+              "rightValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        960,
+        -160
+      ],
+      "id": "80bb0dec-f7ef-49e5-bdf5-ea213489ccca",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "jsCode": "let min = 0;\nlet max = 999999;\nlet random = Math.floor(Math.random() * (max - min + 1)) + min;\nreturn [{\n  JSON: {\n    random\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        -432
+      ],
+      "id": "2f51575c-6e6a-49f9-a701-2541befa2c22",
+      "name": "create otp"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "OTP": "={{ $('create otp').item.json.JSON.random }}",
+            "sessionID": "={{ $workflow.id }}",
+            "email": "={{ $('get email').item.json.JSON.command }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "OTP",
+              "displayName": "OTP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "sessionID",
+              "displayName": "sessionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        -432
+      ],
+      "id": "af3b6f45-4dfc-41b5-b377-2836192fb6c7",
+      "name": "add otp"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "RBwkioXt06R2dFx5",
+          "mode": "list",
+          "cachedResultName": "Session id linked to userID",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/RBwkioXt06R2dFx5"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Sesssion_ID": "={{ $workflow.id }}",
+            "email": "={{ $('get email').item.json.JSON.command }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Sesssion_ID",
+              "displayName": "Sesssion_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -432
+      ],
+      "id": "40be09d4-7b40-4743-a3d9-8d2a1cb3c534",
+      "name": "add email to table"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sessionID",
+              "keyValue": "={{ $workflow.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        -160
+      ],
+      "id": "81463544-fd61-4b58-95ff-3e9439ee08e6",
+      "name": "get infos"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Subject": "={{ $('AI Agent1').item.json.output }}",
+            "Email": "={{ $('get infos1').item.json.email }}",
+            "Frequency": "each Monday at 12"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Frequency",
+              "displayName": "Frequency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2416,
+        128
+      ],
+      "id": "cd564a04-a720-4002-99a4-2d9816314635",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos1').item.json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Subject": "={{ $('AI Agent1').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Frequency",
+              "displayName": "Frequency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2416,
+        256
+      ],
+      "id": "11e3a222-a0d3-45f4-b1d7-6be2d05cf10d",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('get infos').item.json.email }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1184,
+        -176
+      ],
+      "id": "1cd83c70-4af1-4851-8706-de2196a44a19",
+      "name": "Insert row1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Please log yourself in or register yourself, and provide the OTP sent by email",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1184,
+        32
+      ],
+      "id": "356382b4-3f08-4770-bfce-315d17c1f53a",
+      "name": "ERROR MESSAGE",
+      "webhookId": "95343afc-5501-4b9e-9198-7a42865839e9",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Type /newtheme to change the followed theme or /timestamp to change the timestamp followed",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1392,
+        -176
+      ],
+      "id": "2693b63f-a695-4fb3-a1e4-0a7df453dc35",
+      "name": "ASK NEXT COMMAND",
+      "webhookId": "797d8246-ad11-41fd-94e6-34b251e9e629",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        208
+      ],
+      "id": "2626cbe5-2a12-46d5-a42c-102adc9218ae",
+      "name": "If row exists",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sessionID",
+              "keyValue": "={{ $workflow.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        208
+      ],
+      "id": "6b0c445a-ac99-44cc-a9c2-b0661c9b1ca7",
+      "name": "get infos1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "40036678-6526-4fcd-b1f2-a30f512c7290",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        208
+      ],
+      "id": "5ab767b1-2bcf-434c-ac4d-67b29a7b39dd",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "ERROR : not logged in or wrong password provided",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1360,
+        368
+      ],
+      "id": "53eed964-1139-48a9-97b5-d20fe48dec22",
+      "name": "Send a text message1",
+      "webhookId": "0589afed-74cd-4fca-a46c-d9c18b9d4d3d",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos1').item.json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        192
+      ],
+      "id": "290ed9b8-12a7-4f46-aded-76c313c4bf60",
+      "name": "new user",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        352
+      ],
+      "id": "78c14abb-74b1-497e-925c-853385a978c8",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "wj0sQnVLf9KMrbni",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.JSON.command }}",
+        "options": {
+          "systemMessage": "# Overview\nYou are a database expert.\n\n## Instructions\nYour role is to update the row \"subject\" of the database, by extracting the topic the customer wants to follow from their message.\njust output the subject, nothing else",
+          "maxIterations": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1632,
+        192
+      ],
+      "id": "82f40e09-5790-45c7-abfa-0cd9214ead48",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        208
+      ],
+      "id": "e8d6269a-a512-4c01-89ec-0ef016af5bcd",
+      "name": "Delete row(s)",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Successfuly updated your followed theme to  {{ $('get theme').item.json.JSON.command }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3152,
+        208
+      ],
+      "id": "d1396fd8-817e-450f-8e47-b5690ba41feb",
+      "name": "Send a text message2",
+      "webhookId": "0d36cdd4-134e-46a4-86af-160a30a2cfff",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let command = \"\";\nlet second = 0;\n\nfor (const letter of $('Telegram Trigger').first().json.message.text) {\n  if (letter == ' ')\n    second = 1;\n  if(second == 1)\n    command += letter;\n}\nreturn [{\n  JSON: {\n    command\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        192
+      ],
+      "id": "87ef38f5-607c-4aee-9390-f077eb803034",
+      "name": "get theme"
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        592
+      ],
+      "id": "4c376be0-44be-49e0-bc96-48af1c307a57",
+      "name": "If row exists1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sessionID",
+              "keyValue": "={{ $workflow.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        736,
+        592
+      ],
+      "id": "63ff15a7-2af0-409f-aade-0bfacdfe8521",
+      "name": "get infos2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "40036678-6526-4fcd-b1f2-a30f512c7290",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        592
+      ],
+      "id": "3708f97a-7c03-44b4-b145-e0af17f4e20e",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "ERROR : not logged in or wrong password provided",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1360,
+        752
+      ],
+      "id": "e73c46a7-b002-4e95-a9e0-a03143806900",
+      "name": "Send a text message3",
+      "webhookId": "0589afed-74cd-4fca-a46c-d9c18b9d4d3d",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let command = \"\";\nlet second = 0;\n\nfor (const letter of $('Telegram Trigger').first().json.message.text) {\n  if (letter == ' ')\n    second = 1;\n  if(second == 1)\n    command += letter;\n}\nreturn [{\n  JSON: {\n    command\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        576
+      ],
+      "id": "3a1539fe-12f2-4934-b22a-a439d8bd96c5",
+      "name": "get time"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b322bafe-e440-4b8f-b52d-0212b330808c",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2256,
+        576
+      ],
+      "id": "68483c7e-6c32-472b-8cd8-a60204584c79",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('get infos2').item.json.email }}",
+            "Frequency": "={{ $('Frequency').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Frequency",
+              "displayName": "Frequency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2432,
+        656
+      ],
+      "id": "60d55f6c-f9c8-47f4-9466-7c90be44fe0e",
+      "name": "Insert row2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos2').item.json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Frequency": "={{ $('Frequency').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Frequency",
+              "displayName": "Frequency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2432,
+        512
+      ],
+      "id": "01742709-740b-4faf-916f-0e3ffe42f4c0",
+      "name": "Update row(s)1"
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos2').item.json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2032,
+        576
+      ],
+      "id": "ae23e598-a19a-4b70-996b-082e5cf20bd4",
+      "name": "new user1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Successfuly updated your timestamp",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3120,
+        592
+      ],
+      "id": "61d45c80-a716-4abe-b535-257e51e6641e",
+      "name": "Send a text message4",
+      "webhookId": "0d36cdd4-134e-46a4-86af-160a30a2cfff",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Actual time is : {{ $now }}\nNew timestamp : {{ $json.JSON.command }}",
+        "options": {
+          "systemMessage": "# Overview\nYou are a time and database expert.\n\n## Instructions\nYour role is to update the row \"timestamp\" of the database.\nTo do so, translate the timestamp given by the user into a date + hour if needed.\nIf the user isn't valid, output Monday at 12.\nYou must only output the new timestamp.\n\n## Examples\n\nINPUT : Tous les mardis\nOUTPUT : Tuesday at 12\n\nINPUT : Tous les jeudis à 13h\nOUTPUT : Thursday at 13\n\nINPUT : invalid input\nOUTPUT : Monday at 12\n",
+          "maxIterations": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1744,
+        576
+      ],
+      "id": "63761591-2e31-40c7-b056-4775792492c6",
+      "name": "Frequency"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2800,
+        208
+      ],
+      "id": "0c25c590-ec0a-462d-82e3-cfc01363c537",
+      "name": "Delete row(s)2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "RBwkioXt06R2dFx5",
+          "mode": "list",
+          "cachedResultName": "Session id linked to userID",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/RBwkioXt06R2dFx5"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        208
+      ],
+      "id": "3a165a19-b8f3-473d-9f33-65851876810c",
+      "name": "Delete row(s)3",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        592
+      ],
+      "id": "8edbcb29-ad53-4696-890c-e7f604d8b2ee",
+      "name": "Delete row(s)1",
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2800,
+        592
+      ],
+      "id": "8ddd2fc7-ae04-4a69-942b-9424500959a9",
+      "name": "Delete row(s)4",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "RBwkioXt06R2dFx5",
+          "mode": "list",
+          "cachedResultName": "Session id linked to userID",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/RBwkioXt06R2dFx5"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        592
+      ],
+      "id": "fd0dbfa0-48ce-4507-a783-0bbbddb5f7e2",
+      "name": "Delete row(s)5",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=The email : {{ $('get email').item.json.JSON.command }} is invalid",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1216,
+        -688
+      ],
+      "id": "a839450c-f8f9-462c-9c49-173c4aa525e6",
+      "name": "wrong email",
+      "webhookId": "27321f18-413d-45d3-9a05-bdc534c915e1",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        32
+      ],
+      "id": "99a48f5b-e69c-4589-9d23-5785a538c29a",
+      "name": "Delete row(s)6",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1520,
+        32
+      ],
+      "id": "ee831360-7d56-49fb-882d-7f1a544e6884",
+      "name": "Delete row(s)7",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "RBwkioXt06R2dFx5",
+          "mode": "list",
+          "cachedResultName": "Session id linked to userID",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/RBwkioXt06R2dFx5"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        32
+      ],
+      "id": "25a17fa6-8557-47b1-90fc-fbc9807d5e96",
+      "name": "Delete row(s)8",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        1024
+      ],
+      "id": "3c42d1ca-836e-4fda-bab6-dc0393b61094",
+      "name": "If row exists2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sessionID",
+              "keyValue": "={{ $workflow.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        1024
+      ],
+      "id": "6fbcf254-a225-4c03-99cc-0eec44788e10",
+      "name": "get infos3",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b322bafe-e440-4b8f-b52d-0212b330808c",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1456,
+        1024
+      ],
+      "id": "e43418cf-3206-4012-b648-d030982865fe",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos3').item.json.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1264,
+        1024
+      ],
+      "id": "b5263539-f95e-4fbc-9066-b5c4cedc9d4d",
+      "name": "new user2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "ERROR : not logged in or wrong password provided",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1632,
+        896
+      ],
+      "id": "206f1ae3-8843-413d-85ee-192c9e24a8f0",
+      "name": "Send a text message5",
+      "webhookId": "0589afed-74cd-4fca-a46c-d9c18b9d4d3d",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Successfuly deleted your account",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2320,
+        1040
+      ],
+      "id": "d5f960e7-a85e-4766-8163-703fcc240fdd",
+      "name": "Send a text message6",
+      "webhookId": "0d36cdd4-134e-46a4-86af-160a30a2cfff",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "q0X86TPasd48RWfm",
+          "mode": "list",
+          "cachedResultName": "Logged in",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/q0X86TPasd48RWfm"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        1040
+      ],
+      "id": "b1a6987e-bcbf-4cb9-b285-824ed3c215e7",
+      "name": "Delete row(s)9",
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "iNGIoCmGJTh7F7XH",
+          "mode": "list",
+          "cachedResultName": "Check OTP",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/iNGIoCmGJTh7F7XH"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1840,
+        1040
+      ],
+      "id": "b33c53f5-8c06-4a1f-bb7e-a5e48b3a66a4",
+      "name": "Delete row(s)10",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "RBwkioXt06R2dFx5",
+          "mode": "list",
+          "cachedResultName": "Session id linked to userID",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/RBwkioXt06R2dFx5"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        1040
+      ],
+      "id": "d45d808c-7dfd-4180-8cb2-0b3482c0e5e4",
+      "name": "Delete row(s)11",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('get infos3').item.json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2144,
+        1040
+      ],
+      "id": "0751cf1f-15e6-4e8f-be10-a3efd074aed7",
+      "name": "Delete row(s)12",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "/login to login, /register to register, /newtheme to change your followed theme, /timestamp to change the timestamp of your newsletter, /delete to delete your account",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1936,
+        -320
+      ],
+      "id": "53a49b39-91b1-43da-8df1-3b707f57f9b9",
+      "name": "Send a text message7",
+      "webhookId": "696dfd4d-354d-403f-8f10-f87c716db7fc",
+      "credentials": {
+        "telegramApi": {
+          "id": "qPQedJXUtG5FAPIm",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "get command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Frequency",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "add otp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "wrong email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "get email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get infos2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get infos1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get infos3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get infos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get email": {
+      "main": [
+        [
+          {
+            "node": "create otp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get command": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create otp": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Insert row1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ERROR MESSAGE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add otp": {
+      "main": [
+        [
+          {
+            "node": "add email to table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add email to table": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get infos": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row1": {
+      "main": [
+        [
+          {
+            "node": "ASK NEXT COMMAND",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get infos1": {
+      "main": [
+        [
+          {
+            "node": "If row exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row exists": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "get theme",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "new user": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "new user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get theme": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row exists1": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get infos2": {
+      "main": [
+        [
+          {
+            "node": "If row exists1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "get time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get time": {
+      "main": [
+        [
+          {
+            "node": "Frequency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insert row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row2": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "new user1": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frequency": {
+      "main": [
+        [
+          {
+            "node": "new user1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)2": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)4": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)5": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)6": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)7": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERROR MESSAGE": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get infos3": {
+      "main": [
+        [
+          {
+            "node": "If row exists2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete row(s)9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "new user2": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row exists2": {
+      "main": [
+        [
+          {
+            "node": "new user2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)9": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)10": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)11": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message5": {
+      "main": [
+        []
+      ]
+    },
+    "Delete row(s)12": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6729142e-f927-43c7-9f2d-27be946276ee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b303c8c2e86adc9398fa5e30db8c889353dfd42ff1e3a3c84a4c99d88c19893"
+  },
+  "nodeGroups": [],
+  "id": "kR60q4GxWJJq1Att",
+  "tags": []
+}

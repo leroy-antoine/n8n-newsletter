@@ -1,0 +1,562 @@
+{
+  "name": "Newletter",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        112
+      ],
+      "id": "8202e1ba-d380-4ad9-8d11-f79a35992606",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "wj0sQnVLf9KMrbni",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Subject }}",
+        "options": {
+          "systemMessage": "# Overview\nYou are web research expert.\n\n## Instructions\nYour role is to create the best phrase to get the latest best informations about the subject given in messages.\nIf you want to add a year to the query, add \"2026\"\nOnly output the research phrase, nothing else"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -288,
+        -48
+      ],
+      "id": "4a2999b8-c236-45b0-bd72-fa0fac295b63",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Email",
+              "keyValue": "={{ $('Get row(s)1').item.json.Email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -528,
+        -48
+      ],
+      "id": "81cb05fb-ef27-4b01-b5c1-9a230520f97f",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "sendTo": "antoineleroy772@gmail.com",
+        "subject": "Persona's newsletter",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        -48
+      ],
+      "id": "1e7dd301-b98f-473d-946a-f7433d408122",
+      "name": "Send a message",
+      "webhookId": "c9557b0d-1f40-4725-a4f9-5910f7e32e9a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L6GSccfkXFTcU5gR",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "query": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        64,
+        -48
+      ],
+      "id": "570e84ec-01cf-4e12-ac01-81a4484820b7",
+      "name": "Search",
+      "credentials": {
+        "tavilyApi": {
+          "id": "umaOqrY3mqTBZGj8",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.results[0].content }}{{ $json.results[2].content }}{{ $json.results[3].content }}{{ $json.results[4].content }}{{ $json.results[1] }}",
+        "options": {
+          "systemMessage": "# Overview\nYou are an expert newsletter planner. You will receive articles from the past week. Your job is to come up with a creative and fun title as well as the main topics for this newsletter.\n\n## Instructions\nThe newsletter should flow nicely, feel informative, and holistic. The topics should be 3 - 5 words.\nI give you the result of a research, you have to chose the best 3 research by sorting them based on their impact and the interest they may generate.\nOnly output the newsletter.\nYou have to format it as an email.",
+          "enableStreaming": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        320,
+        -48
+      ],
+      "id": "7f042616-7d43-4876-a797-79fba972d25c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        240,
+        144
+      ],
+      "id": "6f308b90-9bc4-4e95-9a8d-390384358340",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "wj0sQnVLf9KMrbni",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -576,
+        -688
+      ],
+      "id": "bcd71857-f6ba-4bb6-9ca4-df63f1d7e514",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -832,
+        -624
+      ],
+      "id": "f255c282-e301-4040-9064-fe794769cb69",
+      "name": "Get row(s)1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -672
+      ],
+      "id": "6fe9a257-f5c0-4dcd-abcc-728b67b6fbc2",
+      "name": "actual date1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet date = new Date ($('actual date1').first().json.currentDate)\nlet cur_day = date.getDay();\nlet minutes = date.getMinutes() + date.getHours() * 60\n\nreturn [{\n  JSON: {\n    cur_day,\n    minutes\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -1216
+      ],
+      "id": "136ca2ce-a327-4d6c-b57e-ea05c233a7bf",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f2fe3784-7017-4999-a064-689b0df8af68",
+              "leftValue": "={{ $json.JSON.cur_day }}",
+              "rightValue": "={{ $('Code in JavaScript2').item.json.JSON.day }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "45913a0a-0f12-43ea-945f-fa0602fa5a63",
+              "leftValue": "={{ $json.JSON.minutes }}",
+              "rightValue": "=720",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        -960
+      ],
+      "id": "b673a871-49fe-4e1d-8325-a63b839c6185",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FcQaaDDcoh6UXTFd",
+          "mode": "list",
+          "cachedResultName": "PERSONA'S DB",
+          "cachedResultUrl": "/projects/cuXG8HdqGFOTl3Pi/datatables/FcQaaDDcoh6UXTFd"
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        -1472
+      ],
+      "id": "ed3bfddf-cab8-4861-a326-6dcec2781a94",
+      "name": "Get row(s)5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=timestamp : {{ $json.Frequency }}",
+        "options": {
+          "systemMessage": "## Overview\nYour're a tilme expert. You will receive a timestamp.\n\n## Instructions\nyour goal is to convert the timestamp into day and minute\n\nfor the day  :\nI want you to convert the day of the week given into an integer going from 0 to 6\n\nmonday = 0\ntuesday = 1\nwednesday = 2\nthursday = 3\nfriday = 4\nsaturday = 5\nsunday = 6\n\nthen, convert the hour given in the timestamp parameter into minutes\n\nYou must only output these two values, separated by a \n\n### EXAMPLES\n\nINPUT : jeudi a 10h30\noutput : 5 630\n\nINPUT  : lundi 9h\noutput l: 0 540",
+          "maxIterations": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        576,
+        -1488
+      ],
+      "id": "72d4c7c9-c25f-40e4-84ae-785806eea45f",
+      "name": "convert to days1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        576,
+        -1264
+      ],
+      "id": "386ea81a-0b7b-4090-b34d-d6b6a61bf282",
+      "name": "Mistral Cloud Chat Model1",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "mjeOGWDV8jibYMub",
+          "name": "Maxime key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet day = \"\";\nlet hour = \"\";\nlet second = 0\n\nfor (const dates of $input.first().json.output) {\n  if (dates == ' ')\n    second = 1\n  if (second == 1)\n    hour += dates\n  else\n    day += dates\n}\n\nreturn [{\n  JSON: {\n    day,\n    hour\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        -1488
+      ],
+      "id": "b0195d50-1fd5-4c9c-b847-0e9453739b87",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1056,
+        -624
+      ],
+      "id": "d9432bed-4591-4619-a602-b211673acf50",
+      "name": "Schedule Trigger1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "actual date1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "actual date1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)5": {
+      "main": [
+        [
+          {
+            "node": "convert to days1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert to days1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "convert to days1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "098a1b90-dd31-4924-b5c7-d951cb2948dc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b303c8c2e86adc9398fa5e30db8c889353dfd42ff1e3a3c84a4c99d88c19893"
+  },
+  "nodeGroups": [],
+  "id": "QjK9yo4DH4i12EAP",
+  "tags": []
+}
